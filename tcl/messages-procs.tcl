@@ -337,7 +337,7 @@ ad_proc -public forum::message::get {
     # make sure array is empty
     unset -nocomplain row
 
-    set forum_id [::xo::dc list -prepare integer get_forum_id_from_message_id {
+    set forum_id [::acs::dc list -prepare integer get_forum_id_from_message_id {
         select forum_id from forums_messages where message_id = :message_id
     }]
     set attachments_sql [expr {[ns_conn isconnected] && [forum::attachments_enabled_p -forum_id $forum_id] ? {
@@ -518,7 +518,7 @@ ad_proc -deprecated forum::message::get_attachments {
     @see attachments::get_attachments
 } {
     # If attachments aren't enabled, then we stop
-    set forum_id [::xo::dc list -prepare integer get_forum_id_from_message_id {
+    set forum_id [::acs::dc list -prepare integer get_forum_id_from_message_id {
         select forum_id from forums_messages where message_id = :message_id
     }]
 
